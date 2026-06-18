@@ -1,0 +1,16 @@
+{
+  "name": "backend-bootcamp",
+  "version": "1.0.0",
+  "description": "backend bootcamp",
+  "main": "main.js",
+  "scripts": {
+    "start": "nodemon main.js"
+  },
+  "type": "module",
+  "author": "sulochana pokhrel",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
