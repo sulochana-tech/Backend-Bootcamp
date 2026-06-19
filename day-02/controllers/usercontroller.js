@@ -3,7 +3,8 @@ export const getUsers=(req,res)=>{
     res.json({message:"This returns all users"})
 }
 //get all uses
-export const getUsers=(req,res)=>{
+export const getUser
+=(req,res)=>{
     console.log(req);
     res.status(200).json({message:"This returns all users"});
 }

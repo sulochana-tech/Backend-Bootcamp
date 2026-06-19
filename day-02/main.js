@@ -1,8 +1,9 @@
 import express from "express";
 import { userRouter } from "./routes/user.route.js";
+import 'dotenv/config'
 //hold express on variable
 const app= express()
-const port=3000;
+const PORT=process.env.PORT ?? 5000;
 //Some important middleware
 app.use(express.json())// object file lai json ma convert garxa
 // {
@@ -22,6 +23,6 @@ app.use('/user',userRouter);
 // app.get('/',(req,res)=>{
 //     res.send("hello world");
 // });
-app.listen(port,()=>{
-    console.log(`server is running at ${port}`);
+app.listen(PORT,()=>{
+    console.log(`server is running at ${PORT}`);
 });
