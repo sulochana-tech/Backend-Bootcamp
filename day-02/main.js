@@ -1,6 +1,8 @@
 import express from "express";
 import { userRouter } from "./routes/user.route.js";
 import 'dotenv/config'
+import { authRoutes } from "./routes/auth.routes.js";
+import { connectDB } from "./Model/config/db.js";
 //hold express on variable
 const app= express()
 const PORT=process.env.PORT ?? 5000;
@@ -20,6 +22,9 @@ app.use(express.urlencoded({ extended:true}));
 //checkpount
 //health ROutes
 app.use('/user',userRouter);
+app.use('/auth',authRoutes);
+connectDB()
+
 // app.get('/',(req,res)=>{
 //     res.send("hello world");
 // });

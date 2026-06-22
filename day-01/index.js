@@ -1,10 +1,11 @@
 //common js
 // const filesystem=require('fs');
-//ESmodule
-// import filesystem from 'fs';
+
 // //Filesystem CRUD operation
-const fs= require('fs');
-//write
+const fs= require('fs');//loads node.js's built in file system module
+
+//ESmodule
+// import filesystem from 'fs';//write
 //fs.writeFile(_filename, data,callback)
 // fs.writeFile("data.txt","This is day 01 of backend bootcamp",(error)=>{
 //     if(error){
@@ -39,7 +40,7 @@ const fs= require('fs');
 //     }
 // })
 
-//rm or rmdir
+//rm- for deleting file or rmdir- for deleting folder
 // fs.rm('./copy/data-copy.txt',(error)=>{
 //     if(error){
 //         console.log("error",error);
@@ -49,7 +50,7 @@ const fs= require('fs');
 //     }
 // });
 // 
-// fs.rmdir('./copy', {recursive: true},// recursive is used 
+// fs.rmdir('./copy', {recursive: true},// recursive is used for deleting all files and folder before deleting the folder itself
 //     (error)=>{
 //     if(error){
 //         console.log("error",error);
@@ -65,7 +66,7 @@ if(error)
 {
     console.log("error",error);
 }
-{
+else{
     console.log(data.toString());
 }
 });
