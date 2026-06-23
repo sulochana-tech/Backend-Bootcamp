@@ -1,7 +1,9 @@
+import { Product } from "../Model/product.schema.js";
+
 export const createProduct=async(req,res)=>{
     const{sn, productName,productPrice}=req.body;
     try{
-        const product1= await productName.create({
+        const product1= await Product.create({
             sn,
             productName,
             productPrice
@@ -16,9 +18,10 @@ export const createProduct=async(req,res)=>{
     }
 
 }
-export const getPRoduct=async(req,res)=>{
+export const getProduct=async(req,res)=>{
 try{
-
+const products =await Product.find();
+res.status(200).json({message:"products retrieved sucessfully",data:products})
 }
 catch(error){
     console.log(error);
@@ -26,11 +29,11 @@ catch(error){
 }
 }
 export const updateProduct=async(req,res)=>{
-    const{sn}=req.params;
+    const{apple}=req.params;
     const data= req.body;
    
 try{
- const updateProduct= await Product.findByIdAndUpdate(sn,data,{
+ const updateProduct= await Product.findByIdAndUpdate(apple,data,{
     new:true,
     runValidators:true
  })
@@ -45,5 +48,18 @@ catch(error){
 }
 }
 export const deleteProduct= async(req,res)=>{
+    const {id}=req.params;
+    try{
+        const deleteProduct= await Product.findByIdAndDelete(id);
+        if(!deleteProduct){
+            res.status(404).json({message:"Product not found."})
+        }
+        res.status(200).json({message:"Product deleted successfully."})
+
+    }
+    catch(error){
+        console.log(error);
+        res.status(500).json({message:"Failed to delete product."});
+    }
 
 }
